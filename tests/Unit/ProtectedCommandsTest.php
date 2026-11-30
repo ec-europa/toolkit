@@ -88,7 +88,6 @@ class ProtectedCommandsTest extends AbstractTest
             $result['output']
         );
         $this->assertStringNotContainsString('Override requirements', $result['output']);
-
     }
 
     /**
@@ -221,7 +220,6 @@ PHP
             $result['output']
         );
         $this->assertStringNotContainsString('Duplicate requirements executed', $result['output']);
-
     }
 
 }
