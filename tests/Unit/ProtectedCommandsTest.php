@@ -49,20 +49,46 @@ class ProtectedCommandsTest extends AbstractTest
             'commands' => [
                 'toolkit:build-dist' => [
                     'tasks' => [
-                        ['task' => 'exec', 'command' => "echo 'Should not run'"],
+                        ['task' => 'exec', 'command' => "echo 'Override build-dist'"],
+                    ],
+                ],
+                'toolkit:opts-review' => [
+                    'tasks' => [
+                        ['task' => 'exec', 'command' => "echo 'Override opts-review'"],
+                    ],
+                ],
+                'toolkit:requirements' => [
+                    'tasks' => [
+                        ['task' => 'exec', 'command' => "echo 'Override requirements'"],
                     ],
                 ],
             ],
         ]));
 
         $result = $this->runCommand('toolkit:build-dist');
-
         $this->assertNotEquals(0, $result['code']);
         $this->assertStringContainsString(
             'Command "toolkit:build-dist" is protected by ec-europa/toolkit and cannot be overridden via runner.yml.',
             $result['output']
         );
-        $this->assertStringNotContainsString('Should not run', $result['output']);
+        $this->assertStringNotContainsString('Override build-dist', $result['output']);
+
+        $result = $this->runCommand('toolkit:opts-review');
+        $this->assertNotEquals(0, $result['code']);
+        $this->assertStringContainsString(
+            'Command "toolkit:opts-review" is protected by ec-europa/toolkit and cannot be overridden via runner.yml.',
+            $result['output']
+        );
+        $this->assertStringNotContainsString('Override opts-review', $result['output']);
+
+        $result = $this->runCommand('toolkit:requirements');
+        $this->assertNotEquals(0, $result['code']);
+        $this->assertStringContainsString(
+            'Command "toolkit:requirements" is protected by ec-europa/toolkit and cannot be overridden via runner.yml.',
+            $result['output']
+        );
+        $this->assertStringNotContainsString('Override requirements', $result['output']);
+
     }
 
     /**
@@ -88,18 +114,47 @@ class ProjectCommands extends AbstractCommands
     {
         $this->writeln('Replaced build-dist executed');
     }
+    /**
+     * @hook replace-command toolkit:opts-review
+     */
+    public function replaceOptsReview()
+    {
+        $this->writeln('Replaced opts-review executed');
+    }
+    /**
+     * @hook replace-command toolkit:requirements
+     */
+    public function replaceRequirements()
+    {
+        $this->writeln('Replaced requirements executed');
+    }
 }
 PHP
         );
 
         $result = $this->runCommand('toolkit:build-dist');
-
         $this->assertNotEquals(0, $result['code']);
         $this->assertStringContainsString(
             'Command "toolkit:build-dist" is protected by ec-europa/toolkit and cannot be overridden (found @hook replace-command in TestProject\TaskRunner\Commands\ProjectCommands).',
             $result['output']
         );
         $this->assertStringNotContainsString('Replaced build-dist executed', $result['output']);
+
+        $result = $this->runCommand('toolkit:opts-review');
+        $this->assertNotEquals(0, $result['code']);
+        $this->assertStringContainsString(
+            'Command "toolkit:opts-review" is protected by ec-europa/toolkit and cannot be overridden (found @hook replace-command in TestProject\TaskRunner\Commands\ProjectCommands).',
+            $result['output']
+        );
+        $this->assertStringNotContainsString('Replaced opts-review executed', $result['output']);
+
+        $result = $this->runCommand('toolkit:requirements');
+        $this->assertNotEquals(0, $result['code']);
+        $this->assertStringContainsString(
+            'Command "toolkit:requirements" is protected by ec-europa/toolkit and cannot be overridden (found @hook replace-command in TestProject\TaskRunner\Commands\ProjectCommands).',
+            $result['output']
+        );
+        $this->assertStringNotContainsString('Replaced requirements executed', $result['output']);
     }
 
     /**
@@ -125,18 +180,48 @@ class DuplicateCommands extends AbstractCommands
     {
         $this->writeln('Duplicate build-dist executed');
     }
+    /**
+     * @command toolkit:opts-review
+     */
+    public function optsReview()
+    {
+        $this->writeln('Duplicate opts-review executed');
+    }
+    /**
+     * @command toolkit:requirements
+     */
+    public function requirements()
+    {
+        $this->writeln('Duplicate requirements executed');
+    }
 }
 PHP
         );
 
         $result = $this->runCommand('toolkit:build-dist');
-
         $this->assertNotEquals(0, $result['code']);
         $this->assertStringContainsString(
             'Command "toolkit:build-dist" is protected by ec-europa/toolkit and cannot be overridden (redefined in TestProject\TaskRunner\Commands\DuplicateCommands).',
             $result['output']
         );
         $this->assertStringNotContainsString('Duplicate build-dist executed', $result['output']);
+
+        $result = $this->runCommand('toolkit:opts-review');
+        $this->assertNotEquals(0, $result['code']);
+        $this->assertStringContainsString(
+            'Command "toolkit:opts-review" is protected by ec-europa/toolkit and cannot be overridden (redefined in TestProject\TaskRunner\Commands\DuplicateCommands).',
+            $result['output']
+        );
+        $this->assertStringNotContainsString('Duplicate opts-review executed', $result['output']);
+
+        $result = $this->runCommand('toolkit:requirements');
+        $this->assertNotEquals(0, $result['code']);
+        $this->assertStringContainsString(
+            'Command "toolkit:requirements" is protected by ec-europa/toolkit and cannot be overridden (redefined in TestProject\TaskRunner\Commands\DuplicateCommands).',
+            $result['output']
+        );
+        $this->assertStringNotContainsString('Duplicate requirements executed', $result['output']);
+
     }
 
 }

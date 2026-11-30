@@ -7,6 +7,7 @@ namespace EcEuropa\Toolkit\TaskRunner\Commands;
 use Composer\Semver\Semver;
 use EcEuropa\Toolkit\JunitXmlGenerator;
 use EcEuropa\Toolkit\TaskRunner\AbstractCommands;
+use EcEuropa\Toolkit\TaskRunner\ProtectedCommandsInterface;
 use EcEuropa\Toolkit\Toolkit;
 use EcEuropa\Toolkit\Website;
 use Robo\Contract\VerbosityThresholdInterface;
@@ -22,7 +23,7 @@ use Symfony\Component\Yaml\Yaml;
  *
  * @SuppressWarnings(PHPMD.ExcessiveClassComplexity)
  */
-class ToolCommands extends AbstractCommands
+class ToolCommands extends AbstractCommands implements ProtectedCommandsInterface
 {
 
     /**
@@ -31,6 +32,14 @@ class ToolCommands extends AbstractCommands
     public function getConfigurationFile()
     {
         return Toolkit::getToolkitRoot() . '/config/commands/tool.yml';
+    }
+
+    /**
+     * {@inheritdoc}
+     */
+    final public static function getProtectedCommands(): array
+    {
+        return ['toolkit:opts-review', 'toolkit:requirements'];
     }
 
     /**
@@ -101,7 +110,7 @@ class ToolCommands extends AbstractCommands
      * @SuppressWarnings(PHPMD.NPathComplexity)
      * @SuppressWarnings(PHPMD.ExcessiveMethodLength)
      */
-    public function optsReview(ConsoleIO $io, array $options = [
+    final public function optsReview(ConsoleIO $io, array $options = [
         'endpoint' => InputOption::VALUE_REQUIRED,
     ])
     {
@@ -248,7 +257,7 @@ class ToolCommands extends AbstractCommands
      * @SuppressWarnings(PHPMD.NPathComplexity)
      * @SuppressWarnings(PHPMD.ExcessiveMethodLength)
      */
-    public function toolkitRequirements(ConsoleIO $io, array $options = [
+    final public function toolkitRequirements(ConsoleIO $io, array $options = [
         'endpoint' => InputOption::VALUE_REQUIRED,
     ])
     {
