@@ -6,8 +6,8 @@
         [Simulator] Simulating Filesystem\FilesystemStack()
           ->remove('dist')
           ->mkdir('dist')
-        [Simulator] Simulating Exec('git archive HEAD | tar -x -C dist')
-        [Simulator] Running git archive HEAD | tar -x -C dist
+        [Simulator] Simulating Exec('git archive HEAD --worktree-attributes | tar -x -C dist')
+        [Simulator] Running git archive HEAD --worktree-attributes | tar -x -C dist
         [Simulator] Simulating Composer\Install('composer')
           ->env('COMPOSER_MIRROR_PATH_REPOS', '1')
           ->workingDir('dist')
@@ -39,8 +39,8 @@
         [Simulator] Simulating Filesystem\FilesystemStack()
           ->remove('dist')
           ->mkdir('dist')
-        [Simulator] Simulating Exec('git archive HEAD | tar -x -C dist')
-        [Simulator] Running git archive HEAD | tar -x -C dist
+        [Simulator] Simulating Exec('git archive HEAD --worktree-attributes | tar -x -C dist')
+        [Simulator] Running git archive HEAD --worktree-attributes | tar -x -C dist
         [Simulator] Simulating Composer\Install('composer')
           ->env('COMPOSER_MIRROR_PATH_REPOS', '1')
           ->workingDir('dist')
@@ -69,8 +69,8 @@
         [Simulator] Simulating Filesystem\FilesystemStack()
           ->remove('dist')
           ->mkdir('dist')
-        [Simulator] Simulating Exec('git archive HEAD | tar -x -C dist')
-        [Simulator] Running git archive HEAD | tar -x -C dist
+        [Simulator] Simulating Exec('git archive HEAD --worktree-attributes | tar -x -C dist')
+        [Simulator] Running git archive HEAD --worktree-attributes | tar -x -C dist
         [Simulator] Simulating Composer\Install('composer')
           ->env('COMPOSER_MIRROR_PATH_REPOS', '1')
           ->workingDir('dist')
@@ -102,8 +102,8 @@
         [Simulator] Simulating Filesystem\FilesystemStack()
           ->remove('dist')
           ->mkdir('dist')
-        [Simulator] Simulating Exec('git archive HEAD | tar -x -C dist')
-        [Simulator] Running git archive HEAD | tar -x -C dist
+        [Simulator] Simulating Exec('git archive HEAD --worktree-attributes | tar -x -C dist')
+        [Simulator] Running git archive HEAD --worktree-attributes | tar -x -C dist
         [Simulator] Simulating Composer\Install('composer')
           ->env('COMPOSER_MIRROR_PATH_REPOS', '1')
           ->workingDir('dist')
