@@ -90,7 +90,7 @@ toolkit:
         - .leaksignore
         - .snyk
         - patches.lock.json
-      remove:
+      force_remove: &force_remove
         - "CHANGELOG.*"
         - "COPYRIGHT.txt"
         - "INSTALL.*"
@@ -119,6 +119,7 @@ toolkit:
         - ".deprecation-ignore.txt"
         - "example.gitignore"
         - ".env.example"
+      remove: *force_remove
       commands: [ ]
     dev:
       commands: [ ]

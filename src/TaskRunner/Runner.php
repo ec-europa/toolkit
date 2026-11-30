@@ -214,6 +214,7 @@ class Runner
         $files = $this->getConfigDirFilesPaths($tkConfigDir);
         $config = $this->parseConfigFiles($files, $config);
         $overrides = $config['overrides'];
+        $forceRemove = $config['toolkit']['build']['dist']['force_remove'];
 
         // Get the command options configurations from loaded command classes.
         foreach ($this->commandClasses as $commandClass) {
@@ -247,6 +248,8 @@ class Runner
 
         // Set the absolute drupal root.
         $config['drupal']['root_absolute'] = Toolkit::getProjectRoot() . '/' . $config['drupal']['root'];
+        // Set the build dist force_remove.
+        $config['toolkit']['build']['dist']['force_remove'] = $forceRemove;
 
         // Allow some configurations to be overridden. If a given property is
         // defined on a project level it will replace the default values
@@ -255,6 +258,7 @@ class Runner
         $configLoaded = new Data($config);
         foreach ($overrides as $override) {
             if ($value = $projectConfigLoaded->get($override, null)) {
+                $this->output->writeln("<fg=black;bg=yellow>Project is overriding config $override</>");
                 $configLoaded->set($override, $value);
             }
         }

@@ -81,6 +81,7 @@ class BuildCommands extends AbstractCommands implements ProtectedCommandsInterfa
      *
      * @SuppressWarnings(PHPMD.CyclomaticComplexity)
      * @SuppressWarnings(PHPMD.NPathComplexity)
+     * @SuppressWarnings(PHPMD.ExcessiveMethodLength)
      */
     final public function buildDist(array $options = [
         'root' => InputOption::VALUE_REQUIRED,
@@ -89,8 +90,10 @@ class BuildCommands extends AbstractCommands implements ProtectedCommandsInterfa
         'remove' => InputOption::VALUE_REQUIRED,
         'tag' => InputOption::VALUE_REQUIRED,
         'sha' => InputOption::VALUE_REQUIRED,
+        'force-remove' => InputOption::VALUE_NONE,
     ])
     {
+        Toolkit::ensureArray($options['remove']);
         $tasks = [];
 
         // Delete and (re)create the dist folder.
@@ -163,7 +166,11 @@ class BuildCommands extends AbstractCommands implements ProtectedCommandsInterfa
 
         // Remove 'unwanted' resources from distribution.
         $maxdepth = $this->getConfigValue('toolkit.build.dist.remove_maxdepth', 5);
-        $remove = '-name "' . implode('" -o -name "', explode(',', $options['remove'])) . '"';
+        if ($options['force-remove'] === true) {
+            $forceRemove = $this->getConfigValue('toolkit.build.dist.force_remove');
+            $options['remove'] = array_unique(array_merge($options['remove'], $forceRemove));
+        }
+        $remove = '-name "' . implode('" -o -name "', $options['remove']) . '"';
         $tasks[] = $this->taskExec("find {$options['dist-root']} -maxdepth $maxdepth \( $remove \) -exec rm -rf {} +");
 
         // Add custom block to .htaccess file.
