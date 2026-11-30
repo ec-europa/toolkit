@@ -46,7 +46,7 @@
     - from: sample-config.yml
       to: test2.php
   expectations:
-    - contains: |
+    - string_contains: |
         [Simulator] Simulating File\Write('fake')
           ->text('parameters: ... ')
         [Simulator] Simulating Exec('./vendor/bin/phpstan')

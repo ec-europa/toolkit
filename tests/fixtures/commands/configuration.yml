@@ -346,7 +346,7 @@
                 - file1
                 - file2
   expectations:
-    - contains: |
+    - string_contains: |
         mode: phpcs
         config: phpcs.xml
         ignore_annotations: false

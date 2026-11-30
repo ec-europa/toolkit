@@ -82,7 +82,7 @@
           - pre-commit
   resources: [ ]
   expectations:
-    - contains: |
+    - string_contains: |
         +----------------------+------------------+-------------+---------------+
         | Hook                 | Active by config | Hook exists | Modified file |
         +----------------------+------------------+-------------+---------------+
@@ -101,7 +101,7 @@
           - pre-commit
   resources: [ ]
   expectations:
-    - contains: |
+    - string_contains: |
         +----------------------+------------------+-------------+---------------+
         | Hook                 | Active by config | Hook exists | Modified file |
         +----------------------+------------------+-------------+---------------+
@@ -158,7 +158,7 @@
             - toolkit:test-phpmd
   resources: [ ]
   expectations:
-    - contains: |
+    - string_contains: |
         [Simulator] Simulating Exec('./vendor/bin/run')
           ->arg('toolkit:test-phpmd')
         [Simulator] Running ./vendor/bin/run 'toolkit:test-phpmd'
