@@ -19,7 +19,7 @@
       content: |
         { "name": "drupal/example", "type": "drupal-module" }
   expectations:
-    - contains: |
+    - string_contains: |
         [Simulator] Simulating Filesystem\FilesystemStack()
           ->remove('/__w/toolkit/toolkit/tests/sandbox/SymlinkProjectComma ... ules/custom/example')
           ->mkdir('/__w/toolkit/toolkit/tests/sandbox/SymlinkProjectComma ... ules/custom/example')
@@ -43,7 +43,7 @@
       content: |
         { "name": "drupal/example", "type": "drupal-theme" }
   expectations:
-    - contains: |
+    - string_contains: |
         [Simulator] Simulating Filesystem\FilesystemStack()
           ->remove('/__w/toolkit/toolkit/tests/sandbox/SymlinkProjectComma ... emes/custom/example')
           ->mkdir('/__w/toolkit/toolkit/tests/sandbox/SymlinkProjectComma ... emes/custom/example')
