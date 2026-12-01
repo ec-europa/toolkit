@@ -1,5 +1,10 @@
 # Toolkit change log
 
+## Version 10.33.0
+  - DQA-15521: Build dist should take into account .gitattributes exclusion list.
+  - DQA-15485: Add protected commands.
+  - DQA-15549: Improve cleanup process for toolkit:build-dist.
+
 ## Version 10.32.0
   - DQA-15411: Detect overridden commands.
   - DQA-15276: Gitleaks reports different results in the pipeline and audit.
