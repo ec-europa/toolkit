@@ -1726,6 +1726,11 @@ Search.appendIndex(
             "summary": "Path\u0020to\u0020YAML\u0020configuration\u0020file\u0020containing\u0020command\u0020defaults.",
             "url": "classes/EcEuropa-Toolkit-TaskRunner-Commands-ToolCommands.html#method_getConfigurationFile"
         },                {
+            "fqsen": "\\EcEuropa\\Toolkit\\TaskRunner\\Commands\\ToolCommands\u003A\u003AgetProtectedCommands\u0028\u0029",
+            "name": "getProtectedCommands",
+            "summary": "Returns\u0020a\u0020list\u0020of\u0020command\u0020names\u0020that\u0020must\u0020not\u0020be\u0020replaced\u0020by\u0020projects.",
+            "url": "classes/EcEuropa-Toolkit-TaskRunner-Commands-ToolCommands.html#method_getProtectedCommands"
+        },                {
             "fqsen": "\\EcEuropa\\Toolkit\\TaskRunner\\Commands\\ToolCommands\u003A\u003AgetCommitTokens\u0028\u0029",
             "name": "getCommitTokens",
             "summary": "Check\u0020the\u0020commit\u0020message\u0020for\u0020SKIPPING\u0020tokens.",
