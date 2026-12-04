@@ -91,6 +91,7 @@
   configuration: []
   resources: []
   expectations:
+    - not_string_contains: 'Project is overriding config'
     - contains: |
         name: 'Site name'
         mail: info@example.org
@@ -102,6 +103,17 @@
         generate_db_url: 'false'
         skip_permissions_setup: 'false'
         settings_override_file: settings.override.php
+
+- command: 'config --show-config-overrides'
+  configuration:
+    toolkit:
+      build:
+        dist:
+          remove:
+            - test
+  resources: []
+  expectations:
+    - string_contains: 'Project is overriding config toolkit.build.dist.remove'
 
 - command: 'help example:full'
   configuration:
