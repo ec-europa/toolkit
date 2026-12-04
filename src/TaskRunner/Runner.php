@@ -266,7 +266,7 @@ class Runner
         foreach ($overrides as $override) {
             if ($value = $projectConfigLoaded->get($override, null)) {
                 if ($this->input->hasParameterOption('--show-config-overrides')) {
-                  $this->output->writeln("<fg=black;bg=yellow>Project is overriding config $override</>");
+                    $this->output->writeln("<fg=black;bg=yellow>Project is overriding config $override</>");
                 }
                 $configLoaded->set($override, $value);
             }
