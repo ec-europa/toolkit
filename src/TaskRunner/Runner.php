@@ -163,14 +163,21 @@ class Runner
     private function prepareApplication(): self
     {
         $this->application = Robo::createDefaultApplication(self::APPLICATION_NAME, Toolkit::VERSION);
-        $this->application->getDefinition()
-            ->addOption(new InputOption(
+        $this->application->getDefinition()->addOptions([
+            new InputOption(
                 '--working-dir',
                 null,
                 InputOption::VALUE_REQUIRED,
                 'Working directory, defaults to current working directory.',
                 $this->workingDir
-            ));
+            ),
+            new InputOption(
+                '--show-config-overrides',
+                null,
+                InputOption::VALUE_NONE,
+                'Display the configurations overridden.'
+            ),
+        ]);
 
         return $this;
     }
@@ -258,7 +265,9 @@ class Runner
         $configLoaded = new Data($config);
         foreach ($overrides as $override) {
             if ($value = $projectConfigLoaded->get($override, null)) {
-                $this->output->writeln("<fg=black;bg=yellow>Project is overriding config $override</>");
+                if ($this->input->hasParameterOption('--show-config-overrides')) {
+                  $this->output->writeln("<fg=black;bg=yellow>Project is overriding config $override</>");
+                }
                 $configLoaded->set($override, $value);
             }
         }
