@@ -20,8 +20,9 @@ trait Tasks
      * @param string $destination
      *   The destination file.
      *
-     * @return \EcEuropa\Toolkit\Task\File\Process
-     *   The file task processed.
+     * @return \EcEuropa\Toolkit\Task\File\Process|\Robo\Collection\CollectionBuilder
+     *   The file task processed, or the collection builder when the task is
+     *   built through it.
      */
     protected function taskProcess(string $source, string $destination = '')
     {

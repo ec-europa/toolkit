@@ -25,6 +25,7 @@
             <file>tests/Unit/GitHooksCommandsTest.php</file>
             <file>tests/Unit/GitleaksCommandsChecksumTest.php</file>
             <file>tests/Unit/ProtectedCommandsTest.php</file>
+            <file>tests/Unit/ProcessTest.php</file>
             <file>tests/Unit/ReplaceBlockTest.php</file>
         </testsuite>
         <testsuite name="Blackfire and Build">
