@@ -12,7 +12,7 @@ commands:
   toolkit:setup-playwright:
     description: 'Setup the Playwright configuration file.'
     tasks:
-      - { task: process, source: ${toolkit.test.playwright.from}, destination: ${toolkit.test.playwright.to} }
+      - { task: process, source: "${toolkit.test.playwright.from}", destination: "${toolkit.test.playwright.to}", overwrite: false }
 
   drupal:config-import:
     description: 'Run the Drupal config import.'

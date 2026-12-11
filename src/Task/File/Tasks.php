@@ -20,7 +20,7 @@ trait Tasks
      * @param string $destination
      *   The destination file.
      *
-     * @return \EcEuropa\Toolkit\Task\File\ReplaceBlock|\Robo\Collection\CollectionBuilder
+     * @return \EcEuropa\Toolkit\Task\File\Process
      *   The file task processed.
      */
     protected function taskProcess(string $source, string $destination = '')

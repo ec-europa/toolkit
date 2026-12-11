@@ -52,7 +52,7 @@ class ConfigurationCommand extends BaseTask implements BuilderAwareInterface
         'remove' => ['required' => 'file'],
         'symlink' => ['required' => ['from', 'to']],
         'mirror' => ['required' => ['from', 'to']],
-        'process' => ['required' => ['source'], 'defaults' => 'destination'],
+        'process' => ['required' => ['source'], 'defaults' => ['destination', 'overwrite']],
         'append' => ['required' => ['file', 'text']],
         'run' => ['required' => 'command'],
         'exec' => ['required' => 'command'],
@@ -154,7 +154,8 @@ class ConfigurationCommand extends BaseTask implements BuilderAwareInterface
                     ->mirror($task['from'], $task['to']);
 
             case 'process':
-                return $this->collectionBuilder()->taskProcess($task['source'], $task['destination']);
+                return $this->collectionBuilder()->taskProcess($task['source'], $task['destination'])
+                    ->overwrite((bool) $task['overwrite']);
 
             case 'append':
                 return $this->collectionBuilder()->addTaskList([
@@ -347,6 +348,7 @@ class ConfigurationCommand extends BaseTask implements BuilderAwareInterface
             'force' => false,
             'mode' => 0777,
             'override' => false,
+            'overwrite' => true,
             'recursive' => false,
             'time' => time(),
             'umask' => 0000,

@@ -10,8 +10,8 @@ toolkit:
         after: [ ]
     playwright:
       dir: playwright-tests
-      from: ${toolkit.test.playwright.dir}/playwright.config.mjs.dist
-      to: ${toolkit.test.playwright.dir}/playwright.config.mjs
+      from: ${toolkit.test.playwright.dir}/playwright.config.ts.dist
+      to: ${toolkit.test.playwright.dir}/playwright.config.ts
       project: ~
       grep: ~
       options: ''
