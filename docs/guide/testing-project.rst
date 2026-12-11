@@ -79,6 +79,21 @@ In the CI, it is possible to run behat in parallel, to do so, the suites must be
        group_2:
          ...
 
+Playwright testing
+------------------
+
+Playwright tests are stored in the directory configured by
+``toolkit.test.playwright.dir`` (``playwright-tests`` by default). The Playwright
+configuration can be generated from ``playwright.config.mjs.dist`` with:
+
+.. code-block::
+
+   docker-compose exec web ./vendor/bin/run toolkit:setup-playwright
+
+The command processes the ``.dist`` file and replaces Toolkit configuration
+tokens, just like ``toolkit:setup-behat``. The generated configuration is then
+used by ``toolkit:test-playwright``.
+
 PHPcs testing
 -------------
 

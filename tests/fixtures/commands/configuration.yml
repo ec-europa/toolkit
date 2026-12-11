@@ -246,6 +246,17 @@
         [Filesystem\FilesystemStack] _copy ["behat.yml.dist","behat.yml",true]
         [File\Replace] behat.yml updated. 9 items replaced
 
+- command: 'toolkit:setup-playwright'
+  configuration: []
+  resources:
+    - from: sample-playwright.config.mjs.dist
+      to: playwright-tests/playwright.config.mjs.dist
+  expectations:
+    - contains: |
+        [EcEuropa\Toolkit\Task\File\Process] Creating playwright-tests/playwright.config.mjs
+        [Filesystem\FilesystemStack] _copy ["playwright-tests/playwright.config.mjs.dist","playwright-tests/playwright.config.mjs",true]
+        [File\Replace] playwright-tests/playwright.config.mjs updated. 1 items replaced
+
 - command: 'toolkit:setup-phpunit'
   configuration: []
   resources:
