@@ -18,6 +18,7 @@ use Robo\Task\BaseTask;
  * <?php
  * $this->taskProcess('behat.yml')->run();
  * $this->taskProcess('behat.yml.dist', 'behat.yml')->run();
+ * $this->taskProcess('behat.yml.dist', 'behat.yml')->overwrite(false)->run();
  * ?>
  * ```
  */
@@ -47,6 +48,13 @@ class Process extends BaseTask implements BuilderAwareInterface
     protected string $content;
 
     /**
+     * Whether an already existing destination is overwritten.
+     *
+     * @var bool
+     */
+    protected bool $overwrite = true;
+
+    /**
      * Constructs a new Process task.
      *
      * @param string $source
@@ -61,6 +69,21 @@ class Process extends BaseTask implements BuilderAwareInterface
         if (empty($this->destination)) {
             $this->destination = $source;
         }
+    }
+
+    /**
+     * Set whether an already existing destination is overwritten.
+     *
+     * @param bool $overwrite
+     *   TRUE (the default) to overwrite an existing destination file,
+     *   FALSE to keep an existing destination file untouched.
+     *
+     * @return $this
+     */
+    public function overwrite(bool $overwrite)
+    {
+        $this->overwrite = $overwrite;
+        return $this;
     }
 
     /**
@@ -120,6 +143,12 @@ class Process extends BaseTask implements BuilderAwareInterface
      */
     public function run()
     {
+        // An existing destination is kept untouched when overwriting is disabled.
+        if ($this->source !== $this->destination && !$this->overwrite && file_exists($this->destination)) {
+            $this->printTaskInfo('File {filename} already exists, skipping.', ['filename' => $this->destination]);
+            return Result::success($this, sprintf('File %s already exists, skipping.', $this->destination));
+        }
+
         if (!$this->loadContent()) {
             return Result::error($this, sprintf('File %s does not exist.', $this->source));
         }

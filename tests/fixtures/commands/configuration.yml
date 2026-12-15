@@ -246,6 +246,34 @@
         [Filesystem\FilesystemStack] _copy ["behat.yml.dist","behat.yml",true]
         [File\Replace] behat.yml updated. 9 items replaced
 
+- command: 'toolkit:setup-playwright'
+  configuration: []
+  resources:
+    - from: sample-playwright.config.ts.dist
+      to: playwright-tests/playwright.config.ts.dist
+  expectations:
+    - contains: |
+        [EcEuropa\Toolkit\Task\File\Process] Creating playwright-tests/playwright.config.ts
+        [Filesystem\FilesystemStack] _copy ["playwright-tests/playwright.config.ts.dist","playwright-tests/playwright.config.ts",true]
+        [File\Replace] playwright-tests/playwright.config.ts updated. 1 items replaced
+
+- command: 'toolkit:setup-playwright'
+  configuration: []
+  resources:
+    - from: sample-playwright.config.ts.dist
+      to: playwright-tests/playwright.config.ts.dist
+    - from: sample-playwright.config.ts
+      to: playwright-tests/playwright.config.ts
+  expectations:
+    - string_contains: File playwright-tests/playwright.config.ts already exists, skipping.
+    - not_string_contains: _copy ["playwright-tests/playwright.config.ts.dist"
+    - file: playwright-tests/playwright.config.ts
+      contains: |
+        // Existing project configuration, it must be kept untouched.
+        export default {
+          baseURL: '${drupal.base_url}',
+        };
+
 - command: 'toolkit:setup-phpunit'
   configuration: []
   resources:

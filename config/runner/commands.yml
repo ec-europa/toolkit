@@ -9,6 +9,11 @@ commands:
     tasks:
       - { task: process, source: phpunit.xml.dist, destination: phpunit.xml }
 
+  toolkit:setup-playwright:
+    description: 'Setup the Playwright configuration file.'
+    tasks:
+      - { task: process, source: "${toolkit.test.playwright.from}", destination: "${toolkit.test.playwright.to}", overwrite: false }
+
   drupal:config-import:
     description: 'Run the Drupal config import.'
     tasks:
