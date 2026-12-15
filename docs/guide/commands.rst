@@ -96,6 +96,7 @@ See bellow current list of available commands:
    toolkit:setup-eslint                Setup the ESLint configurations and dependencies.
    toolkit:setup-phpcs                 Setup PHP code sniffer.
    toolkit:setup-phpunit               Setup the PHPUnit file.
+   toolkit:setup-playwright            Setup the Playwright configuration file.
    toolkit:test-behat                  [tk-behat|tb] Run Behat tests.
    toolkit:test-phpcs                  [tk-phpcs] Run PHP code sniffer.
    toolkit:test-phpmd                  [tk-phpmd] Run PHPMD.

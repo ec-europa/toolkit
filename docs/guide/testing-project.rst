@@ -79,6 +79,57 @@ In the CI, it is possible to run behat in parallel, to do so, the suites must be
        group_2:
          ...
 
+Playwright testing
+------------------
+
+To run Playwright tests you can make use of the ``toolkit:test-playwright`` command.
+New tests should be stored in the directory configured by
+``toolkit.test.playwright.dir`` (``playwright-tests`` by default). This is a
+Toolkit default, so projects do not need to define it unless they want to use a
+different directory. To override it, set the value in ``runner.yml.dist`` or a
+file under ``config/runner``:
+
+.. code-block:: yaml
+
+   toolkit:
+     test:
+       playwright:
+         dir: custom-playwright-tests
+
+The ``playwright.config.ts`` configuration file should also be stored in this
+directory.
+To run the Playwright tests for the ``smoke-chromium`` project:
+
+.. code-block::
+
+   ./vendor/bin/run toolkit:test-playwright --project=smoke-chromium
+
+The Playwright configuration can be generated from
+``playwright-tests/playwright.config.ts.dist`` with:
+
+.. code-block::
+
+   docker-compose exec web ./vendor/bin/run toolkit:setup-playwright
+
+The command processes the ``.dist`` file and replaces Toolkit configuration
+tokens, just like ``toolkit:setup-behat``. If ``playwright.config.ts`` already
+exists, it is left untouched, so any local customization is preserved. The
+generated configuration is then used by ``toolkit:test-playwright``.
+
+Define projects in ``playwright-tests/playwright.config.ts``. For example, this
+configuration defines a ``smoke-chromium`` project that runs a specific test
+file using the Desktop Chrome device:
+
+.. code-block:: typescript
+
+   projects: [
+     {
+       name: 'smoke-chromium',
+       testMatch: /tests\/e2e\/ci\/smoke\.spec\.ts/,
+       use: { ...devices['Desktop Chrome'] },
+     },
+   ],
+
 PHPcs testing
 -------------
 

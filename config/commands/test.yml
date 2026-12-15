@@ -6,6 +6,12 @@ command:
         to: ${toolkit.test.behat.to}
         profile: ${toolkit.test.behat.profile}
         options: ${toolkit.test.behat.options}
+    test-playwright:
+      options:
+        dir: ${toolkit.test.playwright.dir}
+        project: ${toolkit.test.playwright.project}
+        grep: ${toolkit.test.playwright.grep}
+        options: ${toolkit.test.playwright.options}
     test-phpunit:
       options:
         execution: ${toolkit.test.phpunit.execution}

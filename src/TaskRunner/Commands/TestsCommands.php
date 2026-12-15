@@ -10,6 +10,7 @@ use EcEuropa\Toolkit\TaskRunner\AbstractCommands;
 use EcEuropa\Toolkit\Toolkit;
 use Robo\Contract\VerbosityThresholdInterface;
 use Robo\Exception\AbortTasksException;
+use Robo\Exception\TaskException;
 use Robo\ResultData;
 use Robo\Symfony\ConsoleIO;
 use Symfony\Component\Console\Input\InputOption;
@@ -515,6 +516,90 @@ class TestsCommands extends AbstractCommands
 
         // Execute a list of commands to run after tests.
         if ($commands = $this->getConfig()->get('toolkit.test.behat.commands.after')) {
+            $this->taskExecute($commands)->run()->stopOnFail();
+        }
+
+        return $result->getExitCode();
+    }
+
+    /**
+     * Run Playwright tests.
+     *
+     * Check configurations at config/default.yml - 'toolkit.test.playwright'.
+     * Accept commands to run before and/or after the Playwright tests.
+     *
+     * @param array<mixed> $options
+     *   Command options.
+     *
+     * @command toolkit:test-playwright
+     *
+     * @option dir      The folder containing the Playwright project (config, tests and node_modules).
+     * @option project  The project to execute, as defined in the Playwright config.
+     * @option grep     Only run tests matching this regular expression/title.
+     * @option options  Extra options for the command without -- (only options with no value).
+     * @option junit    Whether to export results as junit.
+     *
+     * @aliases tk-playwright, tpw
+     *
+     * @usage --project='chromium' --options='headed'
+     *
+     * @return int|\Robo\ResultData
+     *   The check toolkit test playwright status.
+     *
+     * @SuppressWarnings(PHPMD.NPathComplexity)
+     * @SuppressWarnings(PHPMD.CyclomaticComplexity)
+     */
+    public function toolkitTestPlaywright(array $options = [
+        'dir' => InputOption::VALUE_OPTIONAL,
+        'project' => InputOption::VALUE_OPTIONAL,
+        'grep' => InputOption::VALUE_OPTIONAL,
+        'options' => InputOption::VALUE_OPTIONAL,
+    ])
+    {
+        if (Toolkit::isCiCd()) {
+            $this->taskExec($this->getBin('run') . ' toolkit:install-dependencies')->run();
+        }
+
+        $dir = !empty($options['dir']) ? $options['dir'] : $this->getConfig()->get('toolkit.test.playwright.dir', 'playwright-tests');
+        $playwrightBin = './node_modules/.bin/playwright';
+        if (!file_exists("$dir/$playwrightBin") && !$this->isSimulating()) {
+            throw new TaskException($this, "Executable '$dir/$playwrightBin' was not found.");
+        }
+
+        $defaultProject = $this->getConfig()->get('toolkit.test.playwright.project');
+        $execOpts = [];
+        if ($project = !empty($options['project']) ? $options['project'] : $defaultProject) {
+            $execOpts['project'] = $project;
+        }
+        if (!empty($options['grep'])) {
+            $execOpts['grep'] = $options['grep'];
+        }
+        if (!empty($options['options'])) {
+            $extraOptions = array_fill_keys(explode(' ', $options['options']), null);
+            $execOpts = array_merge($execOpts, $extraOptions);
+        }
+
+        // Execute a list of commands to run before tests.
+        if ($commands = $this->getConfig()->get('toolkit.test.playwright.commands.before')) {
+            $this->taskExecute($commands)->run()->stopOnFail();
+        }
+
+        $exec = $this->taskExec("$playwrightBin test")->dir($dir)->options($execOpts, '=');
+
+        if ($this->isJunit()) {
+            if (!is_dir(JunitXmlGenerator::$dir)) {
+                mkdir(JunitXmlGenerator::$dir);
+            }
+            $exec->option('reporter', 'junit');
+            // The Playwright process runs with its cwd set to $dir, so the
+            // output path needs to be absolute to land in the project root.
+            putenv('PLAYWRIGHT_JUNIT_OUTPUT_NAME=' . getcwd() . '/' . JunitXmlGenerator::$dir . '/junit-playwright.xml');
+        }
+
+        $result = $exec->run();
+
+        // Execute a list of commands to run after tests.
+        if ($commands = $this->getConfig()->get('toolkit.test.playwright.commands.after')) {
             $this->taskExecute($commands)->run()->stopOnFail();
         }
 

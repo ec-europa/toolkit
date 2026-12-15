@@ -8,6 +8,16 @@ toolkit:
       commands:
         before: [ ]
         after: [ ]
+    playwright:
+      dir: playwright-tests
+      from: ${toolkit.test.playwright.dir}/playwright.config.ts.dist
+      to: ${toolkit.test.playwright.dir}/playwright.config.ts
+      project: ~
+      grep: ~
+      options: ''
+      commands:
+        before: [ ]
+        after: [ ]
     phpunit:
       options: ''
       execution: default
