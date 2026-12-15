@@ -168,6 +168,31 @@
           ), '=')
         [Simulator] Running ./vendor/bin/behat --profile=default --strict
 
+- command: 'toolkit:test-playwright'
+  configuration: []
+  resources:
+    - mkdir: playwright-tests
+  expectations:
+    - string_contains: "Simulating Exec('pnpm')"
+    - string_contains: "toolkit-playwright-tests"
+    - string_contains: "pnpm add --save-dev @playwright/test"
+    - string_contains: "pnpm exec playwright install --with-deps chromium"
+    - string_contains: "./node_modules/.bin/playwright test"
+
+- command: 'toolkit:test-playwright'
+  configuration:
+    toolkit:
+      test:
+        playwright:
+          packages: '@playwright/test@1.55.0'
+  resources:
+    - mkdir: playwright-tests
+    - file: playwright-tests/package.json
+      content: '{"devDependencies":{"@playwright/test":"1.55.0"}}'
+  expectations:
+    - string_contains: "pnpm install"
+    - string_contains: "pnpm add --save-dev @playwright/test@1.55.0"
+
 - command: 'toolkit:test-phpunit'
   configuration: []
   resources: []

@@ -12,6 +12,7 @@ command:
         project: ${toolkit.test.playwright.project}
         grep: ${toolkit.test.playwright.grep}
         options: ${toolkit.test.playwright.options}
+        packages: ${toolkit.test.playwright.packages}
     test-phpunit:
       options:
         execution: ${toolkit.test.phpunit.execution}

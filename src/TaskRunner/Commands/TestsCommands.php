@@ -537,6 +537,7 @@ class TestsCommands extends AbstractCommands
      * @option project  The project to execute, as defined in the Playwright config.
      * @option grep     Only run tests matching this regular expression/title.
      * @option options  Extra options for the command without -- (only options with no value).
+     * @option packages Npm packages to install when Playwright is unavailable.
      * @option junit    Whether to export results as junit.
      *
      * @aliases tk-playwright, tpw
@@ -554,6 +555,7 @@ class TestsCommands extends AbstractCommands
         'project' => InputOption::VALUE_OPTIONAL,
         'grep' => InputOption::VALUE_OPTIONAL,
         'options' => InputOption::VALUE_OPTIONAL,
+        'packages' => InputOption::VALUE_OPTIONAL,
     ])
     {
         if (Toolkit::isCiCd()) {
@@ -561,9 +563,61 @@ class TestsCommands extends AbstractCommands
         }
 
         $dir = !empty($options['dir']) ? $options['dir'] : $this->getConfig()->get('toolkit.test.playwright.dir', 'playwright-tests');
+        if (!is_dir($dir)) {
+            $this->taskFilesystemStack()->mkdir($dir)->run()->stopOnFail();
+        }
+
+        // Process a project-provided config template when one exists, without
+        // replacing a config that the project has already customized.
+        $configFrom = $this->getConfig()->get('toolkit.test.playwright.from');
+        $configTo = $this->getConfig()->get('toolkit.test.playwright.to');
+        if ($configFrom && $configTo && file_exists($configFrom) && !file_exists($configTo)) {
+            $this->taskProcess($configFrom, $configTo)->run()->stopOnFail();
+        }
+
         $playwrightBin = './node_modules/.bin/playwright';
-        if (!file_exists("$dir/$playwrightBin") && !$this->isSimulating()) {
-            throw new TaskException($this, "Executable '$dir/$playwrightBin' was not found.");
+        $playwrightPath = $dir . '/' . $playwrightBin;
+        $packageJson = $dir . '/package.json';
+        $packageJsonExists = file_exists($packageJson);
+        if (!$packageJsonExists) {
+            $packageJsonContents = json_encode([
+                'name' => 'toolkit-playwright-tests',
+                'private' => true,
+            ], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
+            $this->taskWriteToFile($packageJson)->text($packageJsonContents . PHP_EOL)->run()->stopOnFail();
+        }
+
+        // Restore the project's lockfile first; add Playwright only when the
+        // package is still unavailable after installing existing dependencies.
+        if (!file_exists($playwrightPath) || $this->isSimulating()) {
+            if ($packageJsonExists) {
+                $this->taskExec($this->getPnpmBin())->arg('install')->dir($dir)->run()->stopOnFail();
+            }
+            if (!file_exists($playwrightPath) || $this->isSimulating()) {
+                $packages = $options['packages'] ?: $this->getConfig()->get('toolkit.test.playwright.packages', '@playwright/test');
+                $packages = is_array($packages) ? $packages : preg_split('/\\s+/', trim($packages));
+                $packages = array_values(array_filter($packages));
+                if (empty($packages)) {
+                    throw new TaskException($this, 'No Playwright packages are configured.');
+                }
+                $this->taskExec($this->getPnpmBin())
+                    ->args(array_merge(['add', '--save-dev'], $packages))
+                    ->dir($dir)
+                    ->run()->stopOnFail();
+            }
+        }
+
+        if (!file_exists($playwrightPath) && !$this->isSimulating()) {
+            throw new TaskException($this, "Executable '$dir/$playwrightBin' was not found after installing Playwright requirements.");
+        }
+
+        // Browser downloads are large; install Chromium and its OS dependencies
+        // in CI, while leaving local browser setup under developer control.
+        if (Toolkit::isCiCd()) {
+            $this->taskExec($this->getPnpmBin())
+                ->args(['exec', 'playwright', 'install', '--with-deps', 'chromium'])
+                ->dir($dir)
+                ->run()->stopOnFail();
         }
 
         $defaultProject = $this->getConfig()->get('toolkit.test.playwright.project');

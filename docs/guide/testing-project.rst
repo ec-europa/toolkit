@@ -87,7 +87,8 @@ New tests should be stored in the directory configured by
 ``toolkit.test.playwright.dir`` (``playwright-tests`` by default). This is a
 Toolkit default, so projects do not need to define it unless they want to use a
 different directory. To override it, set the value in ``runner.yml.dist`` or a
-file under ``config/runner``:
+file under ``config/runner``. The ``toolkit.test.playwright.packages`` setting
+can be used to pin or customize the package spec installed by the command:
 
 .. code-block:: yaml
 
@@ -95,9 +96,26 @@ file under ``config/runner``:
      test:
        playwright:
          dir: custom-playwright-tests
+         packages: '@playwright/test@^1'
 
-The ``playwright.config.ts`` configuration file should also be stored in this
-directory.
+The ``playwright.config.ts`` configuration file can be stored in this
+directory. If a ``playwright.config.ts.dist`` template exists and the generated
+configuration does not, ``toolkit:test-playwright`` creates it and replaces
+Toolkit configuration tokens. Existing configuration is preserved.
+
+When the Playwright executable is missing, ``toolkit:test-playwright`` uses
+``pnpm`` in the configured directory to install the configured package (by
+default ``@playwright/test``). It initializes a ``package.json`` if necessary,
+restores existing dependencies when a manifest exists, and adds Playwright if
+it is still missing. This creates or updates ``package.json`` and
+``pnpm-lock.yaml``; commit those files to make subsequent CI installs
+reproducible.
+
+In CI, the command also installs Chromium and its system dependencies with
+``playwright install --with-deps chromium``. It does not download browser
+binaries locally. Developers can install Chromium locally with
+``pnpm exec playwright install chromium`` from the Playwright directory.
+
 To run the Playwright tests for the ``smoke-chromium`` project:
 
 .. code-block::
